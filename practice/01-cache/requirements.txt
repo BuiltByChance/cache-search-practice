@@ -1,0 +1,2 @@
+redis==8.2.0
+pymemcache==4.0.0
