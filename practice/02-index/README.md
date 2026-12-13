@@ -1,6 +1,6 @@
 # 02　从三条标题手算一次倒排索引
 
-[← 上一章](../01-cache/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-elastic/README.md)
+[← 上一章](../01-cache/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-elastic/README.md)
 
 **验收目标**　能预测同一组数据在精确字段、全文 AND 与短语查询下的结果。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-d0601"></a>
+
+**先读懂这一步**　[搜索引擎](../../learn/search-engine.md)
 
 <details>
 <summary>先修回顾与原始资料 · 搜索引擎</summary>
@@ -99,4 +101,4 @@ assert phrase("sea", "blue") == []
 
 ---
 
-[← 上一章](../01-cache/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-elastic/README.md)
+[← 上一章](../01-cache/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-elastic/README.md)

@@ -1,5 +1,9 @@
 # 缓存与全文检索实战笔记
 
+更新一件商品，让详情页和搜索页都看到新名称。沿着主数据、缓存和索引找到旧值可能留下的位置。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　键值型存储，给一份价格取个能找回来的名字](learn/key-value.md)　·　[全部 9 篇讲解](learn/README.md)
+
 一条改价操作，会影响详情页、搜索结果和分类数字。先在 SQLite、Redis、Memcached 之间复现旧价，再从手算倒排表走到三种真实检索服务。每章有独立输入，搜索服务可以逐个启动，无需一起安装运行。
 
 第一次学习建议按 01 → 02 → 03 完成一次读写流程。负责分类筛选时加练 04，负责索引升级时加练 05。服务端示例在隔离 Linux 环境执行，Python 使用 3.12。搜索程序只用 Python 标准库。实验配置不适合公网。
@@ -7,6 +11,30 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/cache-search-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/cache-search-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **5 章 · 9 个条目 · 9 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　在 Redis 与 Memcached 复现一次旧价格回填**
+
+[键值型存储](learn/key-value.md)　·　[缓存](learn/caching.md)　·　[旁路缓存](learn/cache-aside.md)　·　[Redis](learn/redis.md)　·　[Memcached](learn/memcached.md)
+
+**02　从三条标题手算一次倒排索引**
+
+[搜索引擎](learn/search-engine.md)
+
+**03　Elasticsearch 把搜索框和筛选条件拆开**
+
+[Elasticsearch](learn/elasticsearch.md)
+
+**04　Solr 给搜索结果增加书架分类数**
+
+[Apache Solr](learn/solr.md)
+
+**05　OpenSearch 给已有标题增加精确匹配，并演练回滚**
+
+[OpenSearch](learn/opensearch.md)
 
 ## 第一次动手
 

@@ -1,6 +1,6 @@
 # 缓存与全文检索 · 自测
 
-[回到专题首页](../README.md)　·　[按词找练习](index.md)
+[从头学](../learn/README.md)　·　[基础语法](../learn/basics/README.md)　·　[回到专题首页](../README.md)　·　[按词找练习](index.md)
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
@@ -15,7 +15,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[键值型存储（Key-value Store）](01-cache/README.md#learn-d0401)**　系统通过唯一键直接定位一个值。值可以是序列化的内容，也可以是引擎支持的数据结构。常用读取条件决定键中应该放哪些信息。
+**[键值型存储（Key-value Store）](../learn/key-value.md)**　系统通过唯一键直接定位一个值。值可以是序列化的内容，也可以是引擎支持的数据结构。常用读取条件决定键中应该放哪些信息。
 
 同一商品有中英文两份介绍，用 `product:42:zh` 和 `product:42:en` 分别定位，避免两个版本互相覆盖。
 
@@ -30,7 +30,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[缓存（Caching）](01-cache/README.md#learn-d0402)**　缓存把重复访问且可重建的结果保存在读取成本更低的位置。命中率表示从缓存直接得到结果的请求占比，过期和淘汰会引发重新加载。
+**[缓存（Caching）](../learn/caching.md)**　缓存把重复访问且可重建的结果保存在读取成本更低的位置。命中率表示从缓存直接得到结果的请求占比，过期和淘汰会引发重新加载。
 
 1000 次详情请求有 950 次命中，在每次未命中都回源一次的简化条件下，命中率为 95%，数据源承担 50 次查询。
 
@@ -45,7 +45,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[旁路缓存（Cache-Aside）](01-cache/README.md#learn-d0403)**　由应用先查缓存，未命中时从数据源读取并回填。写入时常先提交数据库更新，再删除对应缓存，让后续请求按需加载。
+**[旁路缓存（Cache-Aside）](../learn/cache-aside.md)**　由应用先查缓存，未命中时从数据源读取并回填。写入时常先提交数据库更新，再删除对应缓存，让后续请求按需加载。
 
 若先删除缓存，再更新数据库，并发读可能赶在更新前读到旧价并写回。反过来先更新再删除，可缩短这一类旧值驻留的时间。
 
@@ -60,7 +60,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Redis](01-cache/README.md#learn-d0404)**　Redis 是以内存为主的数据结构存储，可以缓存结果，也可以通过有序集合等结构直接维护业务数据。有序集合里的成员唯一，按分值排序。
+**[Redis](../learn/redis.md)**　Redis 是以内存为主的数据结构存储，可以缓存结果，也可以通过有序集合等结构直接维护业务数据。有序集合里的成员唯一，按分值排序。
 
 先执行 `ZADD rank 10 alice`，再执行 `ZADD rank 12 alice`，集合仍只有一个成员，分值变为 12。
 
@@ -75,7 +75,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Memcached](01-cache/README.md#learn-d0405)**　Memcached 在内存中按键保存小块数据，适合缓存查询结果和渲染片段。应用负责把对象编码为值，并在未命中时重新生成。
+**[Memcached](../learn/memcached.md)**　Memcached 在内存中按键保存小块数据，适合缓存查询结果和渲染片段。应用负责把对象编码为值，并在未命中时重新生成。
 
 缓存个人简介时设置 600 秒有效期。用户更新简介后主动删除对应键，下次读取就会重新从数据库加载。
 
@@ -94,7 +94,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[搜索引擎（Search Engine）](02-index/README.md#learn-d0601)**　全文检索通常先用分析器切分并规范化文本，再建立从词项到文档的倒排索引。查询时用适配的分析器得到词项，查找候选文档并计算相关性。
+**[搜索引擎（Search Engine）](../learn/search-engine.md)**　全文检索通常先用分析器切分并规范化文本，再建立从词项到文档的倒排索引。查询时用适配的分析器得到词项，查找候选文档并计算相关性。
 
 若两件商品标题都含 `Blue`，分析器将其转为小写，则词项 `blue` 会指向两个文档编号。检索时可直接利用这份对应关系。
 
@@ -113,7 +113,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Elasticsearch](03-elastic/README.md#learn-d0602)**　Elasticsearch 的 `match` 会分析输入文本再查询，`term` 面向已经写入索引的精确词项。字段映射决定了原始内容会怎样进入索引。
+**[Elasticsearch](../learn/elasticsearch.md)**　Elasticsearch 的 `match` 会分析输入文本再查询，`term` 面向已经写入索引的精确词项。字段映射决定了原始内容会怎样进入索引。
 
 标题 `Blue Mug` 按标准分析器存入 `text` 字段后形成 `blue` 和 `mug`。用整个 `Blue Mug` 做 `term` 查询通常找不到这条记录。
 
@@ -132,7 +132,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Apache Solr](04-solr/README.md#learn-d0603)**　Solr 的分面检索（Faceting）在查询匹配的文档范围内，按字段值等条件分类并统计各组数量，常用于结果页的筛选栏。
+**[Apache Solr](../learn/solr.md)**　Solr 的分面检索（Faceting）在查询匹配的文档范围内，按字段值等条件分类并统计各组数量，常用于结果页的筛选栏。
 
 搜到 10 个杯子，按品牌字段分面，得到 A 品牌 6 个、B 品牌 4 个。再筛选现货后，分面计数会随结果范围改变。
 
@@ -151,7 +151,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[OpenSearch](05-opensearch/README.md#learn-d0604)**　OpenSearch 的 `bool` 查询组合多个条件。`must` 要求匹配并参与评分，`filter` 限制范围且不计分，`should` 可表达偏好或按设置要求满足一定项数。
+**[OpenSearch](../learn/opensearch.md)**　OpenSearch 的 `bool` 查询组合多个条件。`must` 要求匹配并参与评分，`filter` 限制范围且不计分，`should` 可表达偏好或按设置要求满足一定项数。
 
 检索蓝色杯子，用 `must` 查标题，用 `filter` 排除无库存项，用 `should` 给偏好品牌加分。其他在售品牌仍可能入选。
 

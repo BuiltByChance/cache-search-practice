@@ -1,6 +1,6 @@
 # 01　在 Redis 与 Memcached 复现一次旧价格回填
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-index/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-index/README.md)
 
 **验收目标**　能写出可计数的旁路缓存，重现一次旧值覆盖，按过期时间和业务要求选择读取策略。
 
@@ -18,6 +18,8 @@
 ## 给价格定义一个键
 
 <a id="learn-d0401"></a><a id="learn-d0402"></a><a id="learn-d0403"></a>
+
+**先读懂这一步**　[键值型存储](../../learn/key-value.md)　·　[缓存](../../learn/caching.md)　·　[旁路缓存](../../learn/cache-aside.md)
 
 <details>
 <summary>先修回顾与原始资料 · 键值型存储 / 缓存 / 旁路缓存</summary>
@@ -149,6 +151,8 @@ exercise("Memcached", m, lambda k, v, ttl: m.set(k, v, expire=ttl))
 ## 两种原子条件怎么选
 
 <a id="learn-d0404"></a><a id="learn-d0405"></a>
+
+**先读懂这一步**　[Redis](../../learn/redis.md)　·　[Memcached](../../learn/memcached.md)
 
 <details>
 <summary>先修回顾与原始资料 · Redis / Memcached</summary>
@@ -287,4 +291,4 @@ finally:
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-index/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-index/README.md)

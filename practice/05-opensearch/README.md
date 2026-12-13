@@ -1,6 +1,6 @@
 # 05　OpenSearch 给已有标题增加精确匹配，并演练回滚
 
-[← 上一章](../04-solr/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
+[← 上一章](../04-solr/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
 
 **验收目标**　能建立新映射，迁移存量文档，用别名切换查询，并判断回滚会不会漏数据。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-d0604"></a>
+
+**先读懂这一步**　[OpenSearch](../../learn/opensearch.md)
 
 <details>
 <summary>先修回顾与原始资料 · OpenSearch</summary>
@@ -139,4 +141,4 @@ print("final", new, find(alias))
 
 ---
 
-[← 上一章](../04-solr/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
+[← 上一章](../04-solr/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)

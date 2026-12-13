@@ -1,6 +1,6 @@
 # 04　Solr 给搜索结果增加书架分类数
 
-[← 上一章](../03-elastic/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-opensearch/README.md)
+[← 上一章](../03-elastic/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-opensearch/README.md)
 
 **验收目标**　能建 core，定义 schema，分开写文本条件、过滤范围、返回字段、排序和分类统计。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-d0603"></a>
+
+**先读懂这一步**　[Apache Solr](../../learn/solr.md)
 
 <details>
 <summary>先修回顾与原始资料 · Apache Solr</summary>
@@ -131,4 +133,4 @@ Solr 的 sea 查询只看不超过 2500 分的商品，要求返回货架分类�
 
 ---
 
-[← 上一章](../03-elastic/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-opensearch/README.md)
+[← 上一章](../03-elastic/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-opensearch/README.md)

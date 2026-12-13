@@ -1,6 +1,6 @@
 # 03　Elasticsearch 把搜索框和筛选条件拆开
 
-[← 上一章](../02-index/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-solr/README.md)
+[← 上一章](../02-index/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-solr/README.md)
 
 **验收目标**　能为三个字段选类型，写出查询 DSL，用分析接口和命中 ID 解释看似矛盾的搜索结果。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-d0602"></a>
+
+**先读懂这一步**　[Elasticsearch](../../learn/elasticsearch.md)
 
 <details>
 <summary>先修回顾与原始资料 · Elasticsearch</summary>
@@ -139,4 +141,4 @@ assert ids(cheap) == [] and ids(both) == ["A"]
 
 ---
 
-[← 上一章](../02-index/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-solr/README.md)
+[← 上一章](../02-index/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-solr/README.md)
