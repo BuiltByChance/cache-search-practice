@@ -79,6 +79,25 @@ finally:
 
 [基本命令与 CAS](https://docs.memcached.org/protocols/basic/)　·　[pymemcache 客户端](https://pymemcache.readthedocs.io/en/latest/getting_started.html)
 
+## 换个情况，自己判断
+
+Memcached 中甲通过 gets 读到 2300 和版本标记。乙先改为 2500，甲再用旧标记 cas 写 2350 被拒绝。若要在最新值上加 50，应怎么办？
+
+- **A**　只换新标记，继续提交原先算好的 2350
+- **B**　用最新值和新标记尝试写 2550
+- **C**　用普通 set 强制写回 2350
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 旧标记已不能证明数据没变。重读后要重新计算，若又有竞争还需处理下一次冲突。
+
+**如果你选了 A**　新版本检查可以通过，但计算仍依据旧价，业务结果依旧错误。
+
+**如果你选了 C**　这样会抹去乙刚才的更新，违背在最新价格上增加的要求。
+
+</details>
+
 ---
 
 **继续动手**　[在 Redis 与 Memcached 复现一次旧价格回填](../practice/01-cache/README.md)　·　[独立完成一道变式](../practice/01-cache/README.md#try-d0405)

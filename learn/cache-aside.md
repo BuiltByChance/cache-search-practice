@@ -88,6 +88,25 @@ db.close()
 
 [微软架构指南中的 Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)　·　[Redis 旁路缓存示例](https://redis.io/docs/latest/develop/use-cases/cache-aside/)
 
+## 换个情况，自己判断
+
+读者甲缓存未命中，查到旧价后暂停。乙提交新价并删缓存。随后甲把刚才查的旧价写回。下一位读者可能看见什么？
+
+- **A**　旧价，因为删除发生在旧结果写回之前
+- **B**　始终查不到价格，因为删过的键永久不能再建
+- **C**　必定是新价，因为数据库已经提交
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 按实际发生顺序排列，最后一次修改缓存的是甲。可考虑版本判断、协调填充和限制过期时间等办法。
+
+**如果你选了 B**　删除只清掉当时的值。之后的写操作仍可创建相同的键。
+
+**如果你选了 C**　下一位读者可能直接命中缓存，不会重新读取数据库。
+
+</details>
+
 ---
 
 **继续动手**　[在 Redis 与 Memcached 复现一次旧价格回填](../practice/01-cache/README.md)　·　[独立完成一道变式](../practice/01-cache/README.md#try-d0403)

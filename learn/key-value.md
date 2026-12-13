@@ -58,6 +58,25 @@ print(items[price_key("west", 17)])
 
 [Redis 键的命名与过期](https://redis.io/docs/latest/develop/using-commands/keyspace/)　·　[Python 字典](https://docs.python.org/3/tutorial/datastructures.html#dictionaries)
 
+## 换个情况，自己判断
+
+甲店和乙店都有 17 号商品，价格不同。两个程序都向同一存储里的 price:17 写价格。应该怎样给键取名？
+
+- **A**　两个价格都存在 price:17，分两次读取就能依次拿到
+- **B**　用金额当唯一的键，例如 price:2300
+- **C**　每家店用独立键，例如 price:甲:17 和 price:乙:17
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 例如 price:甲:17 和 price:乙:17。要独立查回两个价格，键里就要能区分这两个对象。
+
+**如果你选了 A**　普通键值覆盖写只留下当前值。再次读取同一个键不会自动退回上一版本。
+
+**如果你选了 B**　两家店可能有相同售价，而且查价前你往往还不知道金额。
+
+</details>
+
 ---
 
 **继续动手**　[在 Redis 与 Memcached 复现一次旧价格回填](../practice/01-cache/README.md)　·　[独立完成一道变式](../practice/01-cache/README.md#try-d0401)

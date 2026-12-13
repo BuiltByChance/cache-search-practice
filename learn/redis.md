@@ -95,6 +95,25 @@ ZRANGE demo:board 0 1 REV WITHSCORES
 
 [SET 的选项](https://redis.io/docs/latest/commands/set/)　·　[TTL 返回值](https://redis.io/docs/latest/commands/ttl/)　·　[有序集合](https://redis.io/docs/latest/develop/data-types/sorted-sets/)　·　[Python 客户端](https://redis.io/docs/latest/develop/clients/redis-py/)
 
+## 换个情况，自己判断
+
+空键首次用 SET claim A NX EX 30 成功。5 秒后执行 SET claim B NX EX 30，紧接着 GET claim。结果是什么？
+
+- **A**　第二次一定成功，读到 B
+- **B**　第二次条件写入不成功，仍读到 A
+- **C**　读到空，因为 EX 30 表示 30 毫秒
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** NX 要求键还不存在。5 秒时 A 仍有效，B 不能覆盖它。
+
+**如果你选了 A**　普通 SET 可以覆盖已有值，加入 NX 后必须先满足键不存在这一条件。
+
+**如果你选了 C**　EX 使用秒作为单位。经过 5 秒还没到这次的有效期。
+
+</details>
+
 ---
 
 **继续动手**　[在 Redis 与 Memcached 复现一次旧价格回填](../practice/01-cache/README.md)　·　[独立完成一道变式](../practice/01-cache/README.md#try-d0404)

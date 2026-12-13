@@ -82,6 +82,25 @@ def ids(q):
 
 [match](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query)　·　[精确词项](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-term-query)　·　[组合条件](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query)
 
+## 换个情况，自己判断
+
+标题必须同时包含 blue 和 sea，价格必须严格低于 2500 分。A 为 Blue Sea 2300，B 为 Blue Deep Sea 2500，C 为 Red Sea 2100。谁符合？
+
+- **A**　只有 A
+- **B**　A 与 C
+- **C**　A 与 B
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** A 两个词都有，价格也低于上限。标题要求全部词都匹配，价格范围要用严格小于。
+
+**如果你选了 B**　C 符合价格条件，但只有 sea。若使用满足任意一个词的规则就容易多搜出它。
+
+**如果你选了 C**　B 的价格恰好等于 2500。把 lt 写成 lte 才会多收这一项。
+
+</details>
+
 ---
 
 **继续动手**　[Elasticsearch 把搜索框和筛选条件拆开](../practice/03-elastic/README.md)　·　[独立完成一道变式](../practice/03-elastic/README.md#try-d0602)

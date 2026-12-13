@@ -78,6 +78,25 @@ D 的 blue 位置是 [0, 1]，sea 位置是 [2]。0 的下一个位置 1 不合�
 
 [全文检索怎样工作](https://www.elastic.co/docs/solutions/search/full-text/how-full-text-works)　·　[分析器的组成](https://docs.opensearch.org/latest/analyzers/)
 
+## 换个情况，自己判断
+
+按空格分词并统一小写。书名有 Blue Sea、Blue Deep Sea 和 Sea Blue。要求 blue 后面紧接 sea，哪些命中？
+
+- **A**　三本都命中
+- **B**　只有 Blue Sea
+- **C**　Blue Sea 与 Blue Deep Sea
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 短语要求词和位置都符合。第一本两个词的先后顺序和距离同时满足。
+
+**如果你选了 A**　三本都包含这两个词，但有的顺序相反，有的中间隔了别的词。
+
+**如果你选了 C**　后一本中间隔着 deep。如果允许中间插词，才可能让它也命中。
+
+</details>
+
 ---
 
 **继续动手**　[从三条标题手算一次倒排索引](../practice/02-index/README.md)　·　[独立完成一道变式](../practice/02-index/README.md#try-d0601)

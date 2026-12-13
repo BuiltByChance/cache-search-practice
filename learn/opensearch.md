@@ -70,6 +70,25 @@ def switch(source, dest):
 
 [创建索引](https://docs.opensearch.org/latest/api-reference/index-apis/create-index/)　·　[重建索引](https://docs.opensearch.org/latest/api-reference/document-apis/reindex/)　·　[索引别名](https://docs.opensearch.org/latest/im-plugin/index-alias/)
 
+## 换个情况，自己判断
+
+OpenSearch 已把读取别名从 v1 切换到 v2。新查询能命中精确书名，旧应用依然查不到。发现旧程序的请求路径写死 v1，如何处理？
+
+- **A**　只给 v2 换个显示名称，让两个版本看起来一样
+- **B**　核验 v2 的数据和映射后，让应用通过约定的读取别名查询
+- **C**　多切换几次别名，直连 v1 的请求自然会变成访问 v2
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 别名只影响访问该别名的请求。指定旧索引名会一直绕过切换。
+
+**如果你选了 A**　显示名称相似无法改变真实目标，也无法给旧数据补上新的索引字段。
+
+**如果你选了 C**　切换更新的是别名指向，不会改写客户端内写死的地址。
+
+</details>
+
 ---
 
 **继续动手**　[OpenSearch 给已有标题增加精确匹配，并演练回滚](../practice/05-opensearch/README.md)　·　[独立完成一道变式](../practice/05-opensearch/README.md#try-d0604)

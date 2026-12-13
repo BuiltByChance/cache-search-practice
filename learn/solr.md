@@ -59,6 +59,25 @@ params = urlencode({"q":"label_book:sea", "fq":"cents_book:[* TO 2500]",
 
 [Solr 入门与 core](https://solr.apache.org/guide/solr/latest/getting-started/solr-tutorial.html)　·　[常用查询参数](https://solr.apache.org/guide/solr/latest/query-guide/common-query-parameters.html)　·　[分类统计](https://solr.apache.org/guide/solr/latest/query-guide/faceting.html)
 
+## 换个情况，自己判断
+
+Solr 查询共命中 12 本书，其中旅行类 7 本。只将 rows 从 10 改为 2，分类统计仍以全部命中为范围。旅行类计数是多少？
+
+- **A**　2
+- **B**　7
+- **C**　12
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** rows 限制返回的结果文档条数。分类统计使用的匹配集合没有被这个分页参数缩小。
+
+**如果你选了 A**　2 是当页最多展示几本。当前页可能还包括其他分类。
+
+**如果你选了 C**　12 是所有类别合计命中的文档数，旅行类只有其中一部分。
+
+</details>
+
 ---
 
 **继续动手**　[Solr 给搜索结果增加书架分类数](../practice/04-solr/README.md)　·　[独立完成一道变式](../practice/04-solr/README.md#try-d0603)
