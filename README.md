@@ -4,9 +4,9 @@
 
 第一次学习建议按 01 → 02 → 03 完成一次读写流程。负责分类筛选时加练 04，负责索引升级时加练 05。服务端示例在隔离 Linux 环境执行，Python 使用 3.12。搜索程序只用 Python 标准库。实验配置不适合公网。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/cache-search-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/cache-search-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/cache-search-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/cache-search-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**5 章 · 9 个条目 · 9 道分项练习与对应解法 · 1 项综合验收**
+**5 章 · 9 个条目 · 9 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -15,6 +15,12 @@
 `python inverted.py`
 
 **通过条件**　AND 检索命中 A 和 B，短语检索只命中 A。
+
+## 改错挑战
+
+**[重放一条老消息，已下架的书又被搜到了](practice/challenge/README.md)**　给缓存和检索投影加同一套业务版本规则，防止旧快照复活已删除文档。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Python 3.13。已验证初始实现触发失败，参考实现通过同一套 5 项检查。
 
 ## 让商品主数据、缓存和检索结果在变更后保持一致
 

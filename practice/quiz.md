@@ -4,6 +4,8 @@
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
+[改错挑战 · 重放一条老消息，已下架的书又被搜到了](challenge/README.md)
+
 <a id="quiz-01"></a>
 
 ## [01　在 Redis 与 Memcached 复现一次旧价格回填](01-cache/README.md)
