@@ -6,6 +6,13 @@
 
 **实测**　Elasticsearch 9.5.7 Linux 单节点。实际验证分词、全文 AND、短语、精确 SKU、改价及删除后的结果
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [search.py](search.py)
+
+</details>
+
 <a id="learn-d0602"></a>
 
 <details>
@@ -13,7 +20,7 @@
 
 **Elasticsearch**　Elasticsearch 的 `match` 会分析输入文本再查询，`term` 面向已经写入索引的精确词项。字段映射决定了原始内容会怎样进入索引。
 
-[elastic.co](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-term-query)
+[elastic.co](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-term-query)　·　[独立练习](#try-d0602)
 
 </details>
 
@@ -110,6 +117,25 @@ assert ids(cheap) == [] and ids(both) == ["A"]
 只显示含 sea 且价格不高于 2500 的书，要求从低到高排序，同价按 sku。把输入限定为最初三本书。应先 A 后 B。将 `_source` 改为仅投影 title 与 price，核对响应中是否还包含 `_id`。若排序报 text 类型错误，检查排序用的是 sku 还是 title。
 
 [Match](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query) · [Term](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-term-query) · [Analyze](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-analyze) · [刷新参数](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0602"></a>
+
+### Elasticsearch
+
+给 Elasticsearch 同时做库存编号精确检索、标题全文 AND、相邻短语和价格过滤。
+
+<details>
+<summary>核对做法与结果</summary>
+
+编号用 keyword 与 term，标题用 text 与 match 或 match_phrase，数值范围放在 filter。用 _analyze 确认词项与位置。本例 AND 命中 A、B，短语只有 A。比较 lt 和 lte 的边界。
+
+[回看讲解](#learn-d0602)
+
+</details>
 
 ---
 

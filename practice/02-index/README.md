@@ -6,6 +6,13 @@
 
 **实测**　Python 3 标准库，逐词记录位置，检查交集与正反短语
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [inverted.py](inverted.py)
+
+</details>
+
 <a id="learn-d0601"></a>
 
 <details>
@@ -13,7 +20,7 @@
 
 **搜索引擎（Search Engine）**　全文检索通常先用分析器切分并规范化文本，再建立从词项到文档的倒排索引。查询时用适配的分析器得到词项，查找候选文档并计算相关性。
 
-[docs.opensearch.org](https://docs.opensearch.org/latest/analyzers/)　·　[elastic.co](https://www.elastic.co/docs/solutions/search/full-text/how-full-text-works)
+[docs.opensearch.org](https://docs.opensearch.org/latest/analyzers/)　·　[elastic.co](https://www.elastic.co/docs/solutions/search/full-text/how-full-text-works)　·　[独立练习](#try-d0601)
 
 </details>
 
@@ -70,6 +77,25 @@ assert phrase("sea", "blue") == []
 ## 自己补一个更新操作
 
 把 B 改成 `Blue Sea`，再删掉 C。先写出倒排表，再改代码。若重建全表，sea 应只含 A、B，两者的位置都为 1。若做增量更新，必须先消掉 B 原来的 deep 和旧位置，C 的 red 与 sea 也不能残留。给它们分别加断言，再去下一章观察真实搜索引擎如何让修改可见。
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0601"></a>
+
+### 搜索引擎（Search Engine）
+
+用两篇分别包含 blue sea 和 sea blue 的文档手工建立词项到文档与位置的索引。
+
+<details>
+<summary>核对做法与结果</summary>
+
+两个词的 posting 求交可命中两篇。短语还要求第二个词的位置是第一个词位置加一。更新标题时要移除旧词项与位置，否则还会误命中。
+
+[回看讲解](#learn-d0601)
+
+</details>
 
 ---
 

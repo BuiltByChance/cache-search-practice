@@ -6,6 +6,15 @@
 
 **实测**　Redis 7.0.15、Memcached 1.6.24、Python 3.12、SQLite。验证两次命中路径、更新失效、延迟回填、实际到期、NX 与 CAS
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [atomic.py](atomic.py)
+- [price.py](price.py)
+- [requirements.txt](requirements.txt)
+
+</details>
+
 ## 给价格定义一个键
 
 <a id="learn-d0401"></a><a id="learn-d0402"></a><a id="learn-d0403"></a>
@@ -15,15 +24,15 @@
 
 **键值型存储（Key-value Store）**　系统通过唯一键直接定位一个值。值可以是序列化的内容，也可以是引擎支持的数据结构。常用读取条件决定键中应该放哪些信息。
 
-[redis.io](https://redis.io/docs/latest/develop/using-commands/keyspace/)　·　[docs.memcached.org](https://docs.memcached.org/)
+[redis.io](https://redis.io/docs/latest/develop/using-commands/keyspace/)　·　[docs.memcached.org](https://docs.memcached.org/)　·　[独立练习](#try-d0401)
 
 **缓存（Caching）**　缓存把重复访问且可重建的结果保存在读取成本更低的位置。命中率表示从缓存直接得到结果的请求占比，过期和淘汰会引发重新加载。
 
-[AWS](https://aws.amazon.com/caching/)　·　[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+[AWS](https://aws.amazon.com/caching/)　·　[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)　·　[独立练习](#try-d0402)
 
 **旁路缓存（Cache-Aside）**　由应用先查缓存，未命中时从数据源读取并回填。写入时常先提交数据库更新，再删除对应缓存，让后续请求按需加载。
 
-[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)　·　[独立练习](#try-d0403)
 
 </details>
 
@@ -146,11 +155,11 @@ exercise("Memcached", m, lambda k, v, ttl: m.set(k, v, expire=ttl))
 
 **Redis**　Redis 是以内存为主的数据结构存储，可以缓存结果，也可以通过有序集合等结构直接维护业务数据。有序集合里的成员唯一，按分值排序。
 
-[redis.io · 1](https://redis.io/docs/latest/develop/data-types/sorted-sets/)　·　[redis.io · 2](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
+[redis.io · 1](https://redis.io/docs/latest/develop/data-types/sorted-sets/)　·　[redis.io · 2](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)　·　[独立练习](#try-d0404)
 
 **Memcached**　Memcached 在内存中按键保存小块数据，适合缓存查询结果和渲染片段。应用负责把对象编码为值，并在未命中时重新生成。
 
-[docs.memcached.org · 1](https://docs.memcached.org/userguide/)　·　[docs.memcached.org · 2](https://docs.memcached.org/protocols/basic/)
+[docs.memcached.org · 1](https://docs.memcached.org/userguide/)　·　[docs.memcached.org · 2](https://docs.memcached.org/protocols/basic/)　·　[独立练习](#try-d0405)
 
 </details>
 
@@ -196,6 +205,85 @@ finally:
 3. 在业务层加「刚完成改价的用户要求至少版本 8」的场景。缓存返回版本 7 时跳过它，回到能读到已提交结果的主库。为同一条记录同时保存价格与版本，并写一条旧回填测试。
 
 完成后 Ctrl+C 停止两个实验服务。[Redis 旁路缓存](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [SET](https://redis.io/docs/latest/commands/set/) · [TTL](https://redis.io/docs/latest/commands/ttl/) · [Memcached 协议](https://docs.memcached.org/protocols/basic/) · [pymemcache](https://pymemcache.readthedocs.io/en/latest/getting_started.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0401"></a>
+
+### 键值型存储（Key-value Store）
+
+给不同市场的商品 17 设计价格键。价格为 0 与键不存在分别怎么表示？
+
+<details>
+<summary>核对做法与结果</summary>
+
+键应包含业务域、市场、商品标识、单位和数据格式版本。读取后明确区分 None 与合法数值 0。用两个市场的同号商品验证无串值，清理时只处理本轮键。
+
+[回看讲解](#learn-d0401)
+
+</details>
+
+<a id="try-d0402"></a>
+
+### 缓存（Caching）
+
+从空缓存开始，连读两次 2300，再把主库改为 2500 并失效后读一次，期望回源几次？
+
+<details>
+<summary>核对做法与结果</summary>
+
+输出应该是 2300、2300、2500，主库读取计数为 2。命中要避免多查一次数据库。改值后再检查缓存期限与回源代价，把允许陈旧多久写成明确条件。
+
+[回看讲解](#learn-d0402)
+
+</details>
+
+<a id="try-d0403"></a>
+
+### 旁路缓存（Cache-Aside）
+
+让旧请求在写入 2700 并删键之后才把此前读到的 2500 填回去。
+
+<details>
+<summary>核对做法与结果</summary>
+
+画出未命中、读旧价、提交新价、失效、旧值回填五步。缓存可能暂时给出 2500，过期后回到 2700。结算以主库或有版本保护的结果为准，单次失效不能消除全部竞态。
+
+[回看讲解](#learn-d0403)
+
+</details>
+
+<a id="try-d0404"></a>
+
+### Redis
+
+在 Redis 给一个短期认领键安排两个竞争写入者。如何保证设置成功时也有过期时间？
+
+<details>
+<summary>核对做法与结果</summary>
+
+使用带 NX 和 EX 的一条 SET。本例首个写成功，第二个失败，值为 owner-1，TTL 应为正。过期允许新写者进入，不能把短期键当作永不失效的业务所有权。
+
+[回看讲解](#learn-d0404)
+
+</details>
+
+<a id="try-d0405"></a>
+
+### Memcached
+
+在 Memcached 用 gets 取到 2300 后，另一人先改到 2500。用旧标识尝试增加 50。
+
+<details>
+<summary>核对做法与结果</summary>
+
+旧 CAS 应失败。重新 gets 取当前值和标识后计算 2550，再有条件写入。检查是否启用了回复，区分竞争失败、过期未命中与通信错误。
+
+[回看讲解](#learn-d0405)
+
+</details>
 
 ---
 

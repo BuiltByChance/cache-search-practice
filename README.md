@@ -4,7 +4,17 @@
 
 第一次学习建议按 01 → 02 → 03 完成一次读写流程。负责分类筛选时加练 04，负责索引升级时加练 05。服务端示例在隔离 Linux 环境执行，Python 使用 3.12。搜索程序只用 Python 标准库。实验配置不适合公网。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/cache-search-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[系列目录](https://github.com/BuiltByChance/web-protocols-review)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/cache-search-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/cache-search-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+
+**5 章 · 9 个条目 · 9 道分项练习与对应解法 · 1 项综合验收**
+
+## 第一次动手
+
+从仓库下载 ZIP 并解压。准备 Python 3，进入 [practice/02-index](practice/02-index/README.md)。
+
+`python inverted.py`
+
+**通过条件**　AND 检索命中 A 和 B，短语检索只命中 A。
 
 ## 让商品主数据、缓存和检索结果在变更后保持一致
 
@@ -24,8 +34,16 @@
 
 1. 描述一条变更事件，至少含商品编号、价格、版本。模拟版本 8 比版本 7 先到，证明旧事件不能把数据改回去。
 2. 让读者在索引更新前后分别查询「不高于 2500」。解释为何详情价与列表可能短暂不同，给出可观测指标和结算复核点。
-3. 故意让更新索引失败一次。能根据主库或事件重放修正；重放第二次不得产生重复文档。提交旧值复现记录、恢复后的 ID 集合、分类计数和一条可以独立执行的回归断言。
+3. 故意让更新索引失败一次。能根据主库或事件重放修正。重放第二次不得产生重复文档。提交旧值复现记录、恢复后的 ID 集合、分类计数和一条可以独立执行的回归断言。
 
 ## 怎样核对
 
 每章开头注明实际验证的环境和边界。章内可展开概念回顾和原始资料。示例使用练习数据，真实系统还需根据版本、权限、容量与部署环境核对。
+
+**离线复习**　解压后打开 `workshop.html`，可按关键词找讲解、复制代码、做题并在本机记录进度。首次装依赖和查阅外部资料可能需要网络。
+
+## 接着练
+
+[14　消息队列与事件流](https://github.com/BuiltByChance/messaging-streams-practice)　·　[17　服务监控、日志与前端观测](https://github.com/BuiltByChance/observability-practice)
+
+[跨专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)　·　[双窗口综合项目](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/project/README.md)

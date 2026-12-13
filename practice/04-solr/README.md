@@ -6,6 +6,13 @@
 
 **实测**　Apache Solr 10.1.0 slim、Java 21，单机 core。创建字段，验证过滤后的 facet、覆盖写入和删除
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [facet.py](facet.py)
+
+</details>
+
 <a id="learn-d0603"></a>
 
 <details>
@@ -13,7 +20,7 @@
 
 **Apache Solr**　Solr 的分面检索（Faceting）在查询匹配的文档范围内，按字段值等条件分类并统计各组数量，常用于结果页的筛选栏。
 
-[solr.apache.org](https://solr.apache.org/guide/solr/latest/query-guide/faceting.html)
+[solr.apache.org](https://solr.apache.org/guide/solr/latest/query-guide/faceting.html)　·　[独立练习](#try-d0603)
 
 </details>
 
@@ -102,6 +109,25 @@ assert page() == ([], {})
 在第一次 page 调用时加 `rows=1`。应只返回 A，但两个分类各 1。再去掉价格过滤条件，并把 rows 改成 0。列表为空，travel 为 2，nature 为 1。这是只取统计数据的一次查询。
 
 [控制脚本](https://solr.apache.org/guide/solr/latest/deployment-guide/solr-control-script-reference.html) · [Schema API](https://solr.apache.org/guide/solr/latest/indexing-guide/schema-api.html) · [查询参数](https://solr.apache.org/guide/solr/latest/query-guide/common-query-parameters.html) · [Faceting](https://solr.apache.org/guide/solr/latest/query-guide/faceting.html) · [写入处理器](https://solr.apache.org/guide/solr/latest/indexing-guide/indexing-with-update-handlers.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0603"></a>
+
+### Apache Solr
+
+Solr 的 sea 查询只看不超过 2500 分的商品，要求返回货架分类数。将 A 调价到 2800 后重查。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用 q 选文本，fq 限价，fl 控制返回字段，facet.field 取货架。初始 A、B 两条，travel 与 nature 各 1，调价后只剩 B 与 nature 1。缩小 rows 不应误改匹配集合总数。
+
+[回看讲解](#learn-d0603)
+
+</details>
 
 ---
 

@@ -6,6 +6,13 @@
 
 **实测**　OpenSearch 3.10.1 官方归档单节点，验证新索引的 2 条数据、别名切换、回滚及切回。实验期间无并发写入
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [migrate.py](migrate.py)
+
+</details>
+
 <a id="learn-d0604"></a>
 
 <details>
@@ -13,7 +20,7 @@
 
 **OpenSearch**　OpenSearch 的 `bool` 查询组合多个条件。`must` 要求匹配并参与评分，`filter` 限制范围且不计分，`should` 可表达偏好或按设置要求满足一定项数。
 
-[docs.opensearch.org](https://docs.opensearch.org/latest/query-dsl/compound/bool/)
+[docs.opensearch.org](https://docs.opensearch.org/latest/query-dsl/compound/bool/)　·　[独立练习](#try-d0604)
 
 </details>
 
@@ -110,6 +117,25 @@ print("final", new, find(alias))
 **改写题**　在 `_reindex` 之后、切换之前把 v1 的 A 改价为 2900。原始筛选要求价格不高于 2500，v2 仍会错误地返回 A。补一条把最新 A 回放到 v2 的操作，再确认两个索引中价格一致，精确查询不再命中。不要直接复用原本只创建的策略去覆盖同一 ID。
 
 [建索引](https://docs.opensearch.org/latest/api-reference/index-apis/create-index/) · [重建索引](https://docs.opensearch.org/latest/api-reference/document-apis/reindex/) · [索引别名](https://docs.opensearch.org/latest/im-plugin/index-alias/) · [布尔查询](https://docs.opensearch.org/latest/query-dsl/compound/bool/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0604"></a>
+
+### OpenSearch
+
+在 OpenSearch 把标题从单一 text 迁为带 raw 子字段的映射。让调用者继续用同一个别名查询。
+
+<details>
+<summary>核对做法与结果</summary>
+
+新建 v2，重建索引，核对数量与异常，再在一组 alias 操作中切换。title.raw 精确查询命中 A，回滚旧索引时这一查询又为空。若迁移期间有写入，得先补齐增量再切换。
+
+[回看讲解](#learn-d0604)
+
+</details>
 
 ---
 
