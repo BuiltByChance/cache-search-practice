@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/02-index/README.md)　·　[独立练习](../practice/02-index/README.md#try-d0601)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)　·　[表、行、键、查询和聚合](basics/sql.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)　·　[表、行、键、查询和聚合](basics/sql.md)
 
 页面有三本书。A 叫 Blue Sea，B 叫 Blue Deep Sea，C 叫 Red Sea。读者输入 blue sea。想找到包含这两个词的书时，A、B 都符合。想找到连续出现这两个词的书时，应该只返回 A。如何让程序理解这两种要求？
 
